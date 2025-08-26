@@ -54,7 +54,7 @@
             resize: none;
         }
 
-        #word_num, #word_size, #rotate_min, #rotate_max, #line_nums {
+        #word_num, #word_size_min, #word_size_max, #rotate_min, #rotate_max, #line_nums {
             width: 60px;
         }
 
@@ -78,7 +78,7 @@
     <td></td>
     <td>
         <div>
-    <textarea id="txt_content" style="width: 400px; height: 500px;letter-spacing: 1px" oninput="textToImg()">
+    <textarea id="txt_content" style="width: 400px; height: 200px;letter-spacing: 1px" oninput="textToImg()">
 倘若人生可以重开，是选择青囊竹杖，救苦一方？又或者出生富贵，锦衣怒马？再譬如武功盖世，威震武林？</textarea>
         </div>
     </td>
@@ -86,22 +86,24 @@
 <tr>
     <td></td>
     <td><div>
-        <label for="word_num">①每行字數（【大于0】）：</label>
+        <label for="word_num">①每行字数（【大于0】）：</label>
         <input type="number" id="word_num" min="10" value="20">个
     </div></td>
 </tr>
 <tr>
     <td></td>
     <td><div>
-        <label for="word_size">②字體大小（【大于0】，單位：px）：</label>
-        <input type="number" id="word_size" min="1" value="20">
+        <label for="word_size">②字体大小（【大于0】，单位：px）：</label>
+        最小字体=<input type="number" id="word_size_min" min="1" value="18">
+        <b> ~ </b>
+        最大字体=<input type="number" id="word_size_max" min="1" value="22">
     </div></td>
 </tr>
 <tr>
     <td></td>
     <td>
         <div>
-            <label for="rotate_max">③文字旋转角度范围（【-180 ~ 180】，單位：°）：</label>
+            <label for="rotate_max">③文字旋转角度范围（【-180 ~ 180】，单位：°）：</label>
             最小角度=<input type="number" id="rotate_min" value="0">
             <b> ~ </b>
             最大角度=<input type="number" id="rotate_max" value="360">
@@ -112,7 +114,7 @@
     <td></td>
     <td>
         <div>
-            <label for="rotate_max">④繪製干擾綫數量：</label>
+            <label for="rotate_max">④绘制干扰线数量：</label>
             <input type="number" id="line_nums" value="5">
         </div>
     </td>
@@ -121,25 +123,18 @@
     <td></td>
     <td>
         <div>
-            <label for="rotate_max">⑤添加横格綫：</label>
-            <input type="checkbox" id="underline" checked>
+            <label for="rotate_max">⑤添加横格线：</label>
+            <input type="checkbox" id="underline">
         </div>
     </td>
 </tr>
 </tbody>
 <div>
     <button onclick=textToImg();>生成图片</button>
-    <br>
-    <a href="https://github.com/Leisurelybear/ocr-bye">
-        <img src="https://img.shields.io/badge/Visit_OCR--BYE-v1.0-green?logo=github&style=flat" alt="Github">
-    </a>
-    <a href="https://blog.lebear.top/">
-        <img src="https://img.shields.io/badge/Visit_HomePage-Lebear-blue" alt="HomePage">
-    </a>
 
 </div>
 <div>
-    <p>文字圖片：</p>
+    <p>文字图片：</p>
     <img id="img-base64" style="border: 1px solid"/>
     <br/>
     <button id="copy-btn">复制图片</button>

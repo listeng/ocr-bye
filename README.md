@@ -10,10 +10,10 @@ Stay away from OCR , convert your words into image which can not be recognized e
 - 生成图片自适应大小
 - 每行字数设置
 - 添加橫格綫
-- todo：文字随机大小
-- todo：干扰线粗细随机
+- 文字随机大小
+- 干扰线粗细随机
 - todo：火星文替换
-- todo：文字拉升变形
+- 文字拉升变形
 
 ## Online Demo
 [Demo Page](https://blog.lebear.top/ocr-bye/)
